@@ -1,6 +1,8 @@
 ---
-title: "Rick Jones Paintings"
-tagline: "Traditional transparent watercolor landscapes from Yadkin, Forsyth, and Davie Counties, North Carolina"
+title: Rick Jones Paintings!
+tagline: >-
+  Traditional transparent watercolor landscapes from Yadkin, Forsyth, and Davie
+  Counties, North Carolina
 cover: /media/home/green-house.jpg
 ---
 Welcome. Watercolor art is my life and passion. I work in traditional transparent watercolor paint, and my subjects are usually trees, hills, streams and buildings set during any time of the year. Many paintings are of points of interest and landmarks found around Yadkin, Forsyth, and Davie Counties.
