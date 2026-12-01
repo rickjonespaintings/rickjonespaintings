@@ -1,6 +1,8 @@
 ---
-title: "About Rick Jones"
-summary: "A self-taught watercolor landscape painter and teacher, in his own words, with a list of shows and recognition."
+title: "About Rick Jones:"
+summary: >-
+  A self-taught watercolor landscape painter and teacher, in his own words, with
+  a list of shows and recognition.
 published: true
 ---
 Watercolor art is my life and passion. I work in traditional transparent watercolor paint, but I sometimes use ink, gouache, and pencil to give special effects. Being self-taught in this medium, I can say that no particular style nor school overly influences me. My painting style can vary from a realistic detailed painting to rough sketches, but all will have hints of impressionism, perhaps characterized by intense contrast and color.
