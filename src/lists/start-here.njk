@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+title: Start here
+summary: A numbered reading list for people new to watercolor.
+permalink: /start-here/
+---
+<header class="article__header">
+  <h1>Start here</h1>
+  <p class="lede">{{ site.start_here_intro }}</p>
+</header>
+
+{%- if collections.beginnerReads.length %}
+<ol class="reading-list">
+  {%- for item in collections.beginnerReads %}
+  <li>
+    <a class="read-item__title" href="{{ item.url }}">{{ item.data.title }}</a>
+    <span class="reading-list__topic">{{ item.data.topic }}</span>
+    {%- if item.data.summary %}<p class="read-item__summary">{{ item.data.summary }}</p>{% endif %}
+  </li>
+  {%- endfor %}
+</ol>
+{%- else %}
+<p>The reading list is on its way. Please check back soon.</p>
+{%- endif %}
+
+{%- if collections.aerialReads.length %}
+<section class="home-section">
+  <h2>Going further: aerial perspective</h2>
+  <p>Once the basics feel comfortable, this is the heart of the course: how to make a landscape look deep.</p>
+  {% set items = collections.aerialReads %}
+  {% include "partials/read-list.njk" %}
+  <p class="more">More advanced reads on color, technique and the art business are on the <a href="/reads/">Short reads</a> page.</p>
+</section>
+{%- endif %}
+
+<p class="more">Prefer to watch a painting come together? See the <a href="/demos/">step-by-step demos</a>.</p>

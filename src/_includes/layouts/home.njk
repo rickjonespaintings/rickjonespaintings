@@ -1,0 +1,38 @@
+---
+layout: layouts/base.njk
+---
+<section class="hero">
+  {%- if cover %}
+  <img class="hero__img" src="{{ cover }}" alt="A watercolor painting by Rick Jones" loading="eager" fetchpriority="high" sizes="(min-width: 72em) 1100px, 100vw">
+  {%- endif %}
+  <h1 class="hero__title">{{ title or site.title }}</h1>
+  {%- if tagline or site.tagline %}<p class="hero__tagline">{{ tagline or site.tagline }}</p>{% endif %}
+</section>
+
+<div class="prose">
+  {{ content | safe }}
+</div>
+
+<ul class="entry-cards">
+  <li><a href="/start-here/"><strong>Start here</strong><span>A numbered reading list for beginners, in the order that makes sense.</span></a></li>
+  <li><a href="/reads/"><strong>Short reads</strong><span>Brief articles on supplies, color, composition and technique.</span></a></li>
+  <li><a href="/demos/"><strong>Demos</strong><span>Paintings shown step by step, from first wash to finished piece.</span></a></li>
+</ul>
+
+{%- if collections.readsSequence.length %}
+<section class="home-section">
+  <h2>Short reads</h2>
+  {% set items = collections.readsSequence | batch(3) | first %}
+  {% include "partials/read-list.njk" %}
+  <p class="more"><a href="/reads/">All short reads →</a></p>
+</section>
+{%- endif %}
+
+{%- if collections.demos.length %}
+<section class="home-section">
+  <h2>Demos</h2>
+  {% set items = collections.demos | batch(3) | first %}
+  {% include "partials/demo-cards.njk" %}
+  <p class="more"><a href="/demos/">All demos →</a></p>
+</section>
+{%- endif %}

@@ -1,0 +1,13 @@
+{
+  "title": "Rick Jones Paintings",
+  "tagline": "Watercolor lessons, short reads and step-by-step demonstrations",
+  "footer": "© Rick Jones. All paintings and text are the work of the artist.",
+  "start_here_intro": "New to watercolor? Read these in order. Each one is short, and together they take you from buying your first supplies to finishing and framing a painting. Tick them off at your own pace; there is no need to rush.",
+  "menu": [
+    { "label": "Short reads", "link": "/reads/" },
+    { "label": "Start here", "link": "/start-here/" },
+    { "label": "Demos", "link": "/demos/" },
+    { "label": "The class", "link": "/the-class/" },
+    { "label": "About", "link": "/about/" }
+  ]
+}

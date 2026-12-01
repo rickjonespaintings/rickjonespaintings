@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+---
+<article class="article">
+  <header class="article__header">
+    <p class="crumb"><a href="/reads/">Short reads</a>{% if topic %} <span aria-hidden="true">/</span> <a href="/reads/#{{ topic | slug }}">{{ topic }}</a>{% endif %}</p>
+    <h1>{{ title }}</h1>
+    <p class="article__meta">{% include "partials/badge.njk" %}</p>
+    {%- if summary %}<p class="lede">{{ summary }}</p>{% endif %}
+  </header>
+  {%- if image %}
+  <img class="article__image" src="{{ image }}" alt="" loading="eager" sizes="(min-width: 60em) 900px, 100vw">
+  {%- endif %}
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+</article>
+
+{%- set nb = collections.readsSequence | neighbours(page.url) %}
+{%- if nb.prev or nb.next %}
+<nav class="prev-next" aria-label="More short reads">
+  {%- if nb.prev %}
+  <a class="prev-next__link" href="{{ nb.prev.url }}" rel="prev"><span class="prev-next__label">← Previous</span><span class="prev-next__title">{{ nb.prev.data.title }}</span></a>
+  {%- else %}<span></span>{% endif %}
+  {%- if nb.next %}
+  <a class="prev-next__link prev-next__link--next" href="{{ nb.next.url }}" rel="next"><span class="prev-next__label">Next →</span><span class="prev-next__title">{{ nb.next.data.title }}</span></a>
+  {%- endif %}
+</nav>
+{%- endif %}

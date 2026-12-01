@@ -1,0 +1,56 @@
+---
+layout: layouts/base.njk
+title: Short reads
+summary: Short articles on watercolor painting, grouped by topic.
+permalink: /reads/
+---
+<header class="article__header">
+  <h1>Short reads</h1>
+  <p class="lede">Short articles, grouped by topic. New to watercolor? Try the <a href="/start-here/">Start here</a> reading list.</p>
+</header>
+
+<div class="filter" id="level-filter" role="group" aria-label="Show" hidden>
+  <span class="filter__label">Show:</span>
+  <button type="button" data-level="all" aria-pressed="true">All</button>
+  <button type="button" data-level="beginner" aria-pressed="false">Beginner</button>
+  <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+</div>
+
+{%- if not collections.readsByTopic.length %}
+<p>Nothing here yet. Please check back soon.</p>
+{%- endif %}
+
+{%- for group in collections.readsByTopic %}
+<section class="topic" id="{{ group.topic | slug }}">
+  <h2>{{ group.topic }}</h2>
+  {% set items = group.items %}
+  {% include "partials/read-list.njk" %}
+</section>
+{%- endfor %}
+
+<script>
+  (function () {
+    var bar = document.getElementById("level-filter");
+    if (!bar) return;
+    bar.hidden = false;
+    var buttons = bar.querySelectorAll("button");
+    function show(level) {
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.level === level));
+      });
+      document.querySelectorAll(".topic").forEach(function (section) {
+        var visible = 0;
+        section.querySelectorAll(".read-item").forEach(function (item) {
+          var on = level === "all" || item.dataset.level === level;
+          item.hidden = !on;
+          if (on) visible++;
+        });
+        section.hidden = visible === 0;
+      });
+    }
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (b) show(b.dataset.level);
+    });
+  })();
+</script>

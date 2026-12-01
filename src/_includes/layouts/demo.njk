@@ -1,0 +1,56 @@
+---
+layout: layouts/base.njk
+---
+<article class="article demo">
+  <header class="article__header">
+    <p class="crumb"><a href="/demos/">Demos</a></p>
+    <h1>{{ title }}</h1>
+    {%- if summary %}<p class="lede">{{ summary }}</p>{% endif %}
+  </header>
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+
+  {%- set embed = video | videoEmbed %}
+  {%- if embed %}
+  <div class="video">
+    <iframe src="{{ embed }}" title="Video: {{ title }}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  {%- endif %}
+
+  {%- if steps and steps.length %}
+  <ol class="steps">
+    {%- for step in steps %}
+    <li class="step" id="step-{{ loop.index }}">
+      <figure>
+        {%- if step.image %}
+        <img src="{{ step.image }}" alt="{{ title }}: step {{ loop.index }} of {{ steps.length }}">
+        {%- endif %}
+        <figcaption>
+          <span class="step__num">Step {{ loop.index }}</span>
+          {%- if step.caption %}<span class="step__caption">{{ step.caption }}</span>{% endif %}
+        </figcaption>
+      </figure>
+      {%- if step.audio %}
+      <div class="step__audio">
+        <span class="step__audio-label" id="audio-label-{{ loop.index }}">Listen to Rick talk about this step</span>
+        <audio controls preload="none" src="{{ step.audio }}" aria-labelledby="audio-label-{{ loop.index }}"></audio>
+      </div>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+  {%- endif %}
+</article>
+
+{%- set nb = collections.demos | neighbours(page.url) %}
+{%- if nb.prev or nb.next %}
+<nav class="prev-next" aria-label="More demos">
+  {%- if nb.prev %}
+  <a class="prev-next__link" href="{{ nb.prev.url }}" rel="prev"><span class="prev-next__label">← Previous demo</span><span class="prev-next__title">{{ nb.prev.data.title }}</span></a>
+  {%- else %}<span></span>{% endif %}
+  {%- if nb.next %}
+  <a class="prev-next__link prev-next__link--next" href="{{ nb.next.url }}" rel="next"><span class="prev-next__label">Next demo →</span><span class="prev-next__title">{{ nb.next.data.title }}</span></a>
+  {%- endif %}
+</nav>
+{%- endif %}

@@ -1,0 +1,9 @@
+<ul class="read-list">
+  {%- for item in items %}
+  <li class="read-item" data-level="{{ (item.data.level or 'Beginner') | lower }}">
+    <a class="read-item__title" href="{{ item.url }}">{{ item.data.title }}</a>
+    {% set level = item.data.level %}{% include "partials/badge.njk" %}
+    {%- if item.data.summary %}<p class="read-item__summary">{{ item.data.summary }}</p>{% endif %}
+  </li>
+  {%- endfor %}
+</ul>

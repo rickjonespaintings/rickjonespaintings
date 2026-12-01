@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+title: Demos
+summary: Watercolor paintings shown step by step.
+permalink: /demos/
+---
+<header class="article__header">
+  <h1>Demos</h1>
+  <p class="lede">Paintings shown step by step, from the first wash to the finished piece.</p>
+</header>
+
+{%- if collections.demos.length %}
+{% set items = collections.demos %}
+{% include "partials/demo-cards.njk" %}
+{%- else %}
+<p>Demos are on their way. Please check back soon.</p>
+{%- endif %}

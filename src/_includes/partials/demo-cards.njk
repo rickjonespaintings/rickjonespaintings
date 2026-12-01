@@ -1,0 +1,14 @@
+<ul class="card-grid">
+  {%- for item in items %}
+  {%- set img = item.data.cover or (item.data.steps[0].image if item.data.steps and item.data.steps.length else "") %}
+  <li class="card">
+    <a class="card__link" href="{{ item.url }}">
+      {%- if img %}
+      <img class="card__img" src="{{ img }}" alt="" sizes="(min-width: 60em) 360px, (min-width: 36em) 50vw, 100vw">
+      {%- endif %}
+      <span class="card__title">{{ item.data.title }}</span>
+    </a>
+    {%- if item.data.summary %}<p class="card__summary">{{ item.data.summary }}</p>{% endif %}
+  </li>
+  {%- endfor %}
+</ul>

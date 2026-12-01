@@ -1,0 +1,277 @@
+# Pages CMS configuration (https://pagescms.org/docs/configuration/)
+# This file only describes the editing screens. It does not affect how the site is built.
+
+media:
+  - name: images
+    label: Images
+    input: src/media
+    output: /media
+    categories: [image]
+  - name: files
+    label: Audio & documents
+    input: src/files
+    output: /files
+    categories: [audio, document]
+
+content:
+  - name: reads
+    label: Short reads
+    type: collection
+    path: src/reads
+    filename: '{primary}.md'
+    exclude: [reads.11tydata.js]
+    subfolders: false
+    create:
+      label: Add a short read
+    view:
+      fields: [title, level, topic, order, published]
+      primary: title
+      sort: [order, title, topic, level]
+      search: [title, summary, topic]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: summary
+        label: Summary
+        description: One sentence. Shown under the title in lists.
+        type: text
+      - name: level
+        label: Level
+        description: Beginner reads also appear on the "Start here" page.
+        type: select
+        default: Beginner
+        required: true
+        options:
+          values: [Beginner, Advanced]
+      - name: topic
+        label: Topic
+        description: The heading this read is listed under.
+        type: select
+        default: Getting started
+        required: true
+        options:
+          values:
+            - Getting started
+            - Supplies
+            - Planning & composition
+            - Color
+            - Aerial perspective
+            - Techniques
+            - Finishing & framing
+            - The art business
+      - name: order
+        label: Order
+        description: Position within the topic. Lower numbers come first (10, 20, 30 leaves room to add more later).
+        type: number
+        default: 100
+      - name: image
+        label: Picture (optional)
+        description: Shown at the top of the read. Leave empty for none.
+        type: image
+        options:
+          media: images
+      - name: published
+        label: Published
+        description: Switch off to hide this read from the website without deleting it.
+        type: boolean
+        default: true
+      - name: body
+        label: Text
+        type: rich-text
+        options:
+          format: markdown
+          media: images
+
+  - name: demos
+    label: Demos
+    type: collection
+    path: src/demos
+    filename: '{primary}.md'
+    exclude: [demos.11tydata.js]
+    subfolders: false
+    create:
+      label: Add a demo
+    view:
+      fields: [title, order, published]
+      primary: title
+      sort: [order, title]
+      search: [title, summary]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: summary
+        label: Summary
+        description: One sentence. Shown under the title on the Demos page.
+        type: text
+      - name: cover
+        label: Cover picture
+        description: The picture shown on the Demos page, usually the finished painting.
+        type: image
+        options:
+          media: images
+      - name: order
+        label: Order
+        description: Position on the Demos page. Lower numbers come first.
+        type: number
+        default: 100
+      - name: video
+        label: Video link (optional)
+        description: Paste a YouTube or Vimeo address to show a video above the steps. Leave empty for none.
+        type: string
+      - name: published
+        label: Published
+        description: Switch off to hide this demo from the website without deleting it.
+        type: boolean
+        default: true
+      - name: body
+        label: Introduction
+        description: Shown above the steps.
+        type: rich-text
+        options:
+          format: markdown
+          media: images
+      - name: steps
+        label: Steps
+        description: One entry per stage of the painting, in order. Drag to reorder.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {caption}'
+        fields:
+          - name: image
+            label: Picture
+            type: image
+            options:
+              media: images
+          - name: caption
+            label: Caption
+            description: Plain text shown under the picture. May be left empty.
+            type: text
+          - name: audio
+            label: Audio (optional)
+            description: A sound recording (mp3) about this step. Leave empty for none.
+            type: file
+            options:
+              media: files
+              categories: [audio]
+
+  - name: pages
+    label: Pages
+    type: collection
+    path: src/pages
+    filename: '{primary}.md'
+    exclude: [pages.11tydata.js]
+    subfolders: false
+    create:
+      label: Add a page
+    view:
+      fields: [title, published]
+      primary: title
+      sort: [title]
+      search: [title, summary]
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: summary
+        label: Summary (optional)
+        description: One sentence shown under the title.
+        type: text
+      - name: published
+        label: Published
+        description: Switch off to hide this page from the website without deleting it.
+        type: boolean
+        default: true
+      - name: body
+        label: Text
+        type: rich-text
+        options:
+          format: markdown
+          media: images
+
+  - name: home
+    label: Home page
+    type: file
+    path: src/index.md
+    operations:
+      delete: false
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: tagline
+        label: Tagline
+        description: The short line under the title.
+        type: text
+      - name: cover
+        label: Cover painting
+        description: The large painting at the top of the home page.
+        type: image
+        options:
+          media: images
+      - name: body
+        label: Welcome text
+        type: rich-text
+        options:
+          format: markdown
+          media: images
+
+  - name: site
+    label: Site settings & menu
+    type: file
+    path: src/_data/site.json
+    operations:
+      delete: false
+    fields:
+      - name: title
+        label: Site name
+        description: Shown at the top of every page.
+        type: string
+        required: true
+      - name: tagline
+        label: Tagline
+        description: Used as the description of the site for search engines.
+        type: text
+      - name: footer
+        label: Footer text
+        description: Shown at the bottom of every page.
+        type: text
+      - name: start_here_intro
+        label: '"Start here" introduction'
+        description: The paragraph at the top of the Start here page.
+        type: text
+      - name: menu
+        label: Menu
+        description: The links at the top of every page, in order. Drag to reorder.
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{label}'
+        fields:
+          - name: label
+            label: Label
+            description: The words shown in the menu.
+            type: string
+            required: true
+          - name: link
+            label: Link
+            description: 'Where it goes, for example /about/ (start and end with a slash).'
+            type: string
+            required: true
