@@ -1,5 +1,5 @@
 ---
-title: Rick Jones Paintings!
+title: Rick Jones Paintings
 tagline: >-
   Traditional transparent watercolor landscapes from Yadkin, Forsyth, and Davie
   Counties, North Carolina
