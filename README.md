@@ -38,6 +38,12 @@ Always write links and image paths in content from the root (`/about/`, `/media/
 3. Sign in at https://app.pagescms.org with GitHub, install the Pages CMS GitHub app on this repository and open it.
    The editing screens are defined by `.pages.yml`. The editor can then be invited by email from inside the CMS.
 
+## Working on this from a new computer
+
+Install Git and Node 22, clone this repository, then `npm ci` and `npm start`. A fuller step-by-step guide, including how to use an AI assistant (Claude Code) on the project, is in `docs/SETUP.md` of the private companion repository `rickjonespaintings/website_tools`.
+
+That repository also holds the scripts that built the content from Rick's original documents and photos, and the full project history. It is only needed for importing more of the original material; this repository is complete on its own. `CLAUDE.md` here gives an AI assistant the context for this repository.
+
 ## Where things live
 
 | Path | What |

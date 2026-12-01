@@ -41,7 +41,7 @@ You will see a menu down the left side with these sections:
 2. Click the title of the piece you want to change.
 3. Make your changes in the form.
 4. Press **Save**.
-5. Wait about two minutes, then look at the website and refresh the page.
+5. Wait about two minutes, then look at the website and do a hard refresh (**Ctrl + Shift + R** on Windows, **Cmd + Shift + R** on a Mac).
 
 If you change your mind before saving, just leave the form without saving. Nothing has changed.
 
@@ -171,7 +171,7 @@ Prefer hiding to deleting. Deleting cannot be undone from inside the editor.
 
 ## If something goes wrong
 
-**My change is not showing.** Wait two full minutes, then refresh the page in your browser (press **F5**, or **Ctrl + R**). If it still has not changed after ten minutes, ask your helper to look at the "Actions" page on GitHub, which shows whether the last update worked.
+**My change is not showing.** The website takes about two minutes to rebuild after you press Save. After that, your browser may still show its own saved copy of the page for up to ten minutes. To force it to fetch the new page, do a *hard refresh*: press **Ctrl + Shift + R** on Windows, or **Cmd + Shift + R** on a Mac. If it still has not changed after ten minutes, ask your helper to look at the "Actions" page on GitHub, which shows whether the last update worked.
 
 **A picture shows as a broken box.** The file name probably contains spaces or unusual characters, or it is not a JPG or PNG. Rename it, upload it again and choose the new one.
 

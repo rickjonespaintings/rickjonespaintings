@@ -1,6 +1,6 @@
 # Rick Jones Paintings: notes for AI assistants
 
-This file gives an AI assistant the context needed to keep building and editing this site. `README.md` covers the same ground for a human maintainer; read both.
+This file gives an AI assistant the context needed to keep building and editing this site. `README.md` covers the same ground for a human maintainer; read both. A private companion repository, `rickjonespaintings/website_tools`, holds the import scripts and the detailed project history; see "The companion repository" below.
 
 ## What this is and who it is for
 
@@ -118,15 +118,38 @@ Optional introduction in markdown.
 - **Browser caching.** GitHub Pages lets browsers reuse a page for ten minutes. After a deploy, a hard refresh (Cmd/Ctrl + Shift + R) shows the change.
 - **Checking a deploy without the `gh` tool.** The repo is public, so `https://api.github.com/repos/rickjonespaintings/rickjonespaintings/actions/runs` lists the build runs and their results.
 
+## The companion repository
+
+There are two repositories, meant to sit side by side on the same computer:
+
+| Repository | Visibility | What it holds |
+| --- | --- | --- |
+| `rickjonespaintings/rickjonespaintings` (this one) | Public | The website |
+| `rickjonespaintings/website_tools` | **Private** | The scripts that built the content from Rick's original files, crop instructions, uncropped photos, the full project history, and a setup guide for a new computer |
+
+```
+<parent>/
+    rickjonespaintings/   this repo
+    website_tools/        the private tools repo
+    source-docs/          Rick's original files; in no repository
+```
+
+- **You do not need `website_tools` to change the site's design, templates or text.** Everything the site needs is in this repo.
+- **Go to `website_tools` when the task involves Rick's original files:** importing another demo or chapter, re-cropping a photo from the full-size original, or checking what a piece of text was derived from. Its `CLAUDE.md` explains the scripts, `docs/PROJECT-HISTORY.md` records every decision and the open items in detail, and `docs/SETUP.md` covers getting a computer ready.
+- **The import scripts can overwrite content in this repo.** `build_reads.py`, and `build_demos.py` without `--images-only`, regenerate `.md` files and would undo edits Rick has made in the CMS. Read the warning in that repo's `CLAUDE.md` first.
+- Nothing from `website_tools` or the original files may be copied here unless it meets the rules above.
+
 ## Where the content came from
 
-Rick's original files (Word, Publisher, Excel, PowerPoint, Photoshop, photos, audio and video) are a backup of about 10 GB with many duplicate copies. They are kept by the maintainer **outside this repo** and must stay out of it: they include client lists, letters to buyers and other private paperwork.
+Rick's original files (Word, Publisher, Excel, PowerPoint, Photoshop, photos, audio and video) are a backup of about 10 GB with many duplicate copies. They are kept **outside every repository** and must stay out: they include client lists, letters to buyers and other private paperwork.
 
 The first import (December 2026) produced:
 
 - **77 short reads**, 64 published and 13 held as drafts. Long chapters were split into several reads. The text was assembled from his paragraphs; titles and one-sentence summaries were added.
 - **15 demos**, 7 published and 8 held as drafts. The drafts have photos in order but no captions yet: `western-mountain`, `airbrush-cat`, `greenhouse`, `tabby-cat`, `mailbox`, `mabry-mill`, `hwy-109`, `treeline`.
 - **About, The Class and the home page**, drawn from the newest version of his resume and his class notes.
+
+Afterwards, at Rick's request, the **finished painting** in each demo was cropped to the painted area (no paper margin, desk, binding or clips). In-progress step photos were left as photographed. Follow the same convention for new demos.
 
 ## Open items
 
@@ -136,5 +159,5 @@ The first import (December 2026) produced:
 - **Gallery:** there is no gallery of finished paintings yet; titles and photos would have to come from Rick.
 - **Class dates:** The Class page ends with a placeholder for dates and sign-up.
 - **For Rick to confirm:** titles guessed from folder names ("Yadkin Creek", "Salem Pen Oak"), two pigment codes in his palette that look like slips (kept as he wrote them), and a photo of his fingerprints on the back of a painting that was left out of the Black Bush demo until he approves it.
-- **Manual:** it has no screenshots yet, and its advice on waiting for changes should mention the hard refresh.
+- **Manual:** it has no screenshots yet, and it was written from `.pages.yml`, not from the live editor, so button names may differ slightly from what Rick sees.
 - **Address:** renaming the repo to `rickjonespaintings.github.io`, or adding a custom domain, would give a shorter address. The build needs no code change for either.
